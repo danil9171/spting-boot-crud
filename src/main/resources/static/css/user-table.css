@@ -1,0 +1,246 @@
+/*region HTML tags*/
+body {
+    margin: 0;
+    background-color: #282E33;
+    font-family: sans-serif;
+}
+
+h1,
+h2 {
+    margin: 0px;
+    color: green;
+    margin-block-start: 0;
+}
+
+hr{
+    margin-bottom: 30px;
+    padding: 0;
+    height: 10px;
+    border: none;
+    background: linear-gradient(180deg, green, lightgreen);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid rgb(140 140 140);
+    font-family: sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+caption {
+    caption-side: top;
+    padding: 10px;
+    font-weight: bold;
+}
+
+thead,
+tfoot {
+    background-color: lightgreen;
+}
+
+th,
+td {
+    border: 1px solid rgb(160 160 160);
+    padding: 8px 10px;
+}
+/*endregion*/
+
+/*region Containers*/
+.page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    padding: 32px;
+    border-radius: 20px;
+    background-color: #fff;
+}
+
+.header-container{
+    justify-content: center;
+    display: flex;
+}
+
+.users-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid #dedede;
+    border-bottom: none;
+    border-radius: 6px;
+}
+
+.action-user-container{
+    display: flex;
+}
+
+.edit-user-btn-container{
+    width: 100%;
+    margin-right: 5px;
+}
+
+.add-user-btn-container {
+    margin-top: 20px;
+}
+
+.overlay-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlay-container.show {
+    display: flex;
+    opacity: 1;
+}
+
+.popup-container {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    width: 320px;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.hint_container{
+    display: flex;
+    justify-content: center;
+}
+/*endregion*/
+
+/*region Forms*/
+.delete-user-btn-form{
+    width: 100%;
+}
+
+.popup-form {
+    display: flex;
+    flex-direction: column;
+}
+/*endregion*/
+
+/*region Buttons*/
+.edit-user-button{
+    width: 90px;
+    padding: 8px 16px;
+    font-size: 18px;
+    background-color: dodgerblue;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.delete-user-button{
+    width: 90px;
+    padding: 8px 16px;
+    font-size: 18px;
+    background-color: red;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-user-button {
+    width: 100%;
+    padding: 12px 24px;
+    font-size: 18px;
+    background-color: green;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-button,
+.close-popup-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.submit-button {
+    background-color: green;
+    color: #fff;
+}
+
+.close-popup-button {
+    margin-top: 12px;
+    background-color: #e74c3c;
+    color: #fff;
+    width: 100%;
+}
+
+.edit-user-button:hover {
+    background-color: #0066cc;
+}
+
+.close-popup-button:hover,
+.delete-user-button:hover{
+    background-color: #d20000;
+}
+
+.add-user-button:hover,
+.submit-button:hover{
+    background-color: #4caf50;
+}
+/*endregion*/
+
+/*region Labels*/
+.form-label {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #444;
+    text-align: left;
+}
+
+/*   Инпуты   */
+
+.form-input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+/*endregion*/
+
+/*region Keyframes*/
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/*endregion*/
+

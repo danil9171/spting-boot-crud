@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Users Table</title>
+  <link href="/css/user-table.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="container">
+
+    <div class="header-container">
+      <div class="title">
+        <h1>Spring MVC Hibernate CRUD App</h1>
+      </div>
+    </div>
+
+    <hr>
+
+    <div th:with="emptyTable=${users.isEmpty()}" class="users-container">
+      <table th:if="${not emptyTable}">
+
+        <caption>Users Table</caption>
+
+        <thead>
+        <tr>
+          <th scope="col">First Name</th>
+          <th scope="col">Last Name</th>
+          <th scope="col">Age</th>
+          <th scope="col">Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="user : ${users}">
+          <td th:text="${user.firstName}"></td>
+          <td th:text="${user.lastName}"></td>
+          <td th:text="${user.age}"></td>
+
+          <td>
+            <div class="action-user-container">
+              <div class="edit-user-btn-container">
+                <button class="edit-user-button"
+                        th:attrappend="onclick=|openEditUserPopup(${user.id},
+                        '${user.firstName}',
+                        '${user.lastName}',
+                        ${user.age})|">
+                  Edit
+                </button>
+              </div>
+
+              <form action="/delete-user" method="post" class="delete-user-btn-form">
+                <input type="hidden" name="id" th:value="${user.id}">
+                <button class="delete-user-button">Delete</button>
+              </form>
+            </div>
+          </td>
+
+        </tr>
+        </tbody>
+      </table>
+
+      <div th:if="${emptyTable}" class="hint_container">
+        <h3>There are no users in table, try to add new one</h3>
+      </div>
+
+    </div> <!--   /users-container     -->
+
+    <div class="management-container">
+      <div class="add-user-btn-container">
+        <button th:onclick="|openAddUserPopup()|" class="add-user-button">Add User</button>
+      </div>
+    </div>
+
+  </div> <!--   /container     -->
+</div> <!--   /page-wrapper     -->
+
+<div id="popupAddUserOverlay" class="overlay-container">
+  <div class="popup-container">
+    <h2>Create User</h2>
+
+    <form action="/add-user" method="post" class="popup-form">
+      <label class="form-label" for="add-first-name">First name:</label>
+      <input class="form-input" type="text"
+             placeholder="Enter Your First Name"
+             id="add-first-name" name="first-name" required>
+
+      <label class="form-label" for="add-last-name">Last name:</label>
+      <input class="form-input" type="text"
+             placeholder="Enter Your Last Name"
+             id="add-last-name" name="last-name" required>
+
+      <label class="form-label" for="add-age">Age:</label>
+      <input class="form-input" type="number"
+             placeholder="Enter Your Age"
+             id="add-age" name="age" required>
+
+      <button class="submit-button" type="submit">Submit</button>
+    </form>
+
+    <button th:onclick="|closeAddUserPopup()|" class="close-popup-button">Close</button>
+  </div>
+</div>
+
+<div id="popupEditUserOverlay" class="overlay-container">
+  <div class="popup-container">
+    <h2>Edit User</h2>
+
+    <form action="/edit-user" method="post" class="popup-form" id="edit-user-form">
+      <input type="hidden" id="edit-user-id" name="id">
+
+      <label class="form-label" for="edit-first-name">First name:</label>
+      <input class="form-input" type="text"
+             placeholder="Edit First Name"
+             id="edit-first-name" name="first-name" required>
+
+      <label class="form-label" for="edit-last-name">Last name:</label>
+      <input class="form-input" type="text"
+             placeholder="Edit Last Name"
+             id="edit-last-name" name="last-name" required>
+
+      <label class="form-label" for="edit-age">Age:</label>
+      <input class="form-input" type="number"
+             placeholder="Edit Age"
+             id="edit-age" name="age" required>
+
+      <button class="submit-button">Confirm</button>
+    </form>
+
+    <button class="close-popup-button" th:onclick="|closeEditUserPopup()|">Cancel</button>
+  </div>
+</div>
+
+</body>
+</html>
+
+<script>
+    function openAddUserPopup() {
+        const overlay = document.getElementById('popupAddUserOverlay');
+        overlay.classList.add('show');
+    }
+
+    function closeAddUserPopup() {
+        const overlay = document.getElementById('popupAddUserOverlay');
+        overlay.classList.remove('show');
+    }
+
+    function openEditUserPopup(userId, firstName, lastName, age) {
+        const popup = document.getElementById('popupEditUserOverlay');
+        const form = document.getElementById('edit-user-form');
+
+        const idInput = document.getElementById('edit-user-id');
+        const firstNameInput = document.getElementById('edit-first-name');
+        const lastNameInput = document.getElementById('edit-last-name');
+        const ageInput = document.getElementById('edit-age');
+
+        idInput.value = userId;
+        firstNameInput.value = firstName;
+        lastNameInput.value = lastName;
+        ageInput.value = age;
+
+        popup.classList.add('show');
+    }
+
+    function closeEditUserPopup() {
+        const popup = document.getElementById('popupEditUserOverlay');
+        popup.classList.remove('show');
+    }
+</script>
